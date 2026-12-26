@@ -131,7 +131,8 @@ button.link{border:0;background:none;text-decoration:underline;font:inherit;padd
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .scroll table{border-collapse:collapse;width:100%}
 .scroll th,.scroll td{padding:4px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-.scroll th:first-child,.scroll td:first-child{text-align:left}
+.scroll th:first-child,.scroll td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.scroll td:first-child button{margin-right:6px}
 .scroll tfoot th{border:0;font-size:18px;padding-block:10px}
 .scroll tr.on{outline:2px solid var(--red);outline-offset:-2px}
 .scroll td button{font-size:17px;min-height:44px}

@@ -38,9 +38,9 @@ const renderGame=()=>{
    <div class="acts">${fixing?'<button data-act="cancelfix">Cancel</button>':''}<button class="ok" data-act="save">${fixing?'Save fix':'Save round'}</button></div>
    <p class="note">3 to 10 count face value. Jack 11, Queen 12, King 13, wild card 20, joker 50. Tap Out for whoever went out.</p>`;
  }
- $('sheet').innerHTML=S.rounds.length?`<h3>Rounds</h3><div class="scroll"><table><thead><tr><th>Wild</th>${S.players.map(p=>`<th>${esc(p)}</th>`).join('')}<th></th></tr></thead>
-  <tbody>${S.rounds.map((x,i)=>`<tr class="${S.edit===i?'on':''}"><td>${wild(i)}</td>${x.map(v=>`<td>${v}</td>`).join('')}<td><button data-act="fix" data-v="${i}" aria-label="Fix round ${i+1}">Fix</button></td></tr>`).join('')}</tbody>
-  <tfoot><tr><th>Total</th>${t.map(v=>`<th>${v}</th>`).join('')}<th></th></tr></tfoot></table></div>`:'';
+ $('sheet').innerHTML=S.rounds.length?`<h3>Rounds</h3><div class="scroll"><table><thead><tr><th>Wild</th>${S.players.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead>
+  <tbody>${S.rounds.map((x,i)=>`<tr class="${S.edit===i?'on':''}"><td><button data-act="fix" data-v="${i}" aria-label="Fix round ${i+1}">Fix</button> ${wild(i)}</td>${x.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tfoot><tr><th>Total</th>${t.map(v=>`<th>${v}</th>`).join('')}</tr></tfoot></table></div>`:'';
 };
 
 const begin=()=>{S.rounds=[];S.draft=[];S.edit=null;S.phase='play'};
