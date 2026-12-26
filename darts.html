@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darts – Family Scores</title>
+<meta name="description" content="Darts scoreboard for up to six players">
+<meta name="theme-color" content="#17140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Scores">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="bar"><a class="home" href="./">‹ Games</a><h1>Darts</h1><button id="newBtn" data-act="ask" hidden>New game</button></div></header>
+
+<main id="setup" hidden>
+ <section id="hero"><div class="wrap">
+  <svg id="dartboard" viewBox="-210 -210 420 420" role="img" aria-label="Dartboard"></svg>
+  <div><h2>Set up the oche</h2><p>Choose up to six players, pick a starting score and decide whether you must finish on a double.</p></div>
+ </div></section>
+ <div class="wrap"><div class="panel">
+  <h3>Players</h3>
+  <div id="plist"></div>
+  <h3>Starting score</h3>
+  <div class="seg" id="starts"></div>
+  <h3>Finish</h3>
+  <div class="seg" id="finish"></div>
+  <p class="note">Double out: the last dart must be a double (or the bull) to land exactly on zero.</p>
+  <h3>When someone checks out</h3>
+  <div class="seg" id="onwin"></div>
+  <p class="note">Play on: everyone keeps throwing until only one player is left, then all players are ranked.</p>
+  <button class="go" data-act="go">Start game</button>
+ </div></div>
+</main>
+
+<main id="game" class="wrap" hidden>
+ <div id="players"></div>
+ <div class="game">
+  <div id="turn"></div>
+  <div>
+   <div class="tabs" role="tablist"><button data-act="mode" data-v="total">Total for turn</button><button data-act="mode" data-v="darts">Each dart</button></div>
+   <div id="pad" class="pad"></div>
+  </div>
+ </div>
+</main>
+
+<div id="modal" class="modal" hidden><div class="box" id="box"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/darts.js"></script>
+</body>
+</html>

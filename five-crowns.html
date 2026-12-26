@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Crowns – Family Scores</title>
+<meta name="description" content="Five Crowns scoreboard for two to seven players">
+<meta name="theme-color" content="#17140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Scores">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="bar"><a class="home" href="./">‹ Games</a><h1>Five Crowns</h1><button id="newBtn" data-act="ask" hidden>New game</button></div></header>
+<main id="setup" class="wrap narrow" hidden><div class="panel flat">
+ <h3>Players</h3><div id="plist"></div>
+ <div id="dealerBox" hidden><h3>First dealer</h3><div class="seg" id="dealers"></div></div>
+ <button class="go" data-act="go">Start game</button>
+</div></main>
+<main id="game" class="wrap narrow" hidden><div id="play"></div><div id="sheet"></div></main>
+<div id="modal" class="modal" hidden><div class="box" role="dialog" aria-label="Start a new game?"><h2>Start a new game?</h2><p>The current scores will be cleared.</p><div class="btns"><button data-act="cancel">Keep these scores</button><button class="pri" data-act="newgame">New game</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/five-crowns.js"></script>
+</body>
+</html>

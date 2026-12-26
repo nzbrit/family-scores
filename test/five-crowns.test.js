@@ -1,0 +1,12 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{ROUNDS,cards,wild,dealer,totals,placings,checkRound}from'../js/five-crowns-rules.js';
+test('rounds run from 3 cards to 13, with matching wilds',()=>{assert.equal(ROUNDS,11);assert.deepEqual([cards(0),wild(0),cards(3),wild(3),cards(10),wild(10)],[3,'3s',6,'6s',13,'Kings'])});
+test('dealer rotates and wraps',()=>assert.deepEqual([0,1,2,3].map(r=>dealer(1,r,3)),[1,2,0,1]));
+test('totals add each player',()=>{assert.deepEqual(totals([[0,5],[7,0]],2),[7,5]);assert.deepEqual(totals([],2),[0,0])});
+test('lowest wins and ties share a place',()=>assert.deepEqual(placings([20,5,5,30]).map(x=>[x.p,x.place]),[[1,1],[2,1],[0,3],[3,4]]));
+test('round entry is checked',()=>{const n=['A','B'];
+ assert.deepEqual(checkRound(['0','12'],0,n),{scores:[0,12]});
+ assert.match(checkRound(['0',''],0,n).error,/B/);
+ assert.match(checkRound(['0','1x'],0,n).error,/Check B/);
+ assert.match(checkRound(['0','151'],0,n).error,/too high/);
+ assert.match(checkRound(['3','12'],0,n).error,/needs a 0/)});
