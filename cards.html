@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Games – Family Scores</title>
+<meta name="description" content="Scoreboard for rummy and other card games">
+<meta name="theme-color" content="#17140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Scores">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cards">
+<header><div class="bar"><a class="home" href="./">‹ Games</a><h1>Card Games</h1><button id="newBtn" data-act="ask" hidden>New game</button></div></header>
+<main id="setup" class="wrap narrow" hidden><div class="panel flat">
+ <h3>Players</h3><div id="plist"></div>
+ <h3>Game</h3><div class="chips" id="gameChips"></div>
+ <input id="gname" maxlength="20" placeholder="Name of the game" aria-label="Name of the game" autocomplete="off">
+ <button class="link" id="forget" data-act="forget">Remove this game from the list</button>
+ <h3>Scoring</h3><div class="seg" id="styles"></div><p class="note" id="styleNote"></p>
+ <div id="winBox" hidden><h3>Who wins</h3><div class="seg" id="wins"></div></div>
+ <button class="go" data-act="go">Start game</button>
+</div></main>
+<main id="game" class="wrap narrow" hidden><div id="play"></div><div id="sheet"></div></main>
+<div id="modal" class="modal" hidden><div class="box" role="dialog" aria-label="Start a new game?"><h2>Start a new game?</h2><p>The current scores will be cleared.</p><div class="btns"><button data-act="cancel">Keep these scores</button><button class="pri" data-act="newgame">New game</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/cards.js"></script>
+</body>
+</html>

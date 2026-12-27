@@ -1,0 +1,11 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{placings,tap,undoTap,placeScores,orderOf,checkPoints,totals}from'../js/cards-rules.js';
+test('tapping places players and fills in last place',()=>{let o=tap([],2,4);o=tap(o,0,4);assert.deepEqual(o,[2,0]);o=tap(o,3,4);assert.deepEqual(o,[2,0,3,1]);assert.deepEqual(placeScores(o,4),[2,4,1,3])});
+test('two players need one tap',()=>assert.deepEqual(tap([],1,2),[1,0]));
+test('tapping again removes a player and the automatic last place',()=>{assert.deepEqual(tap([2,0,3,1],0,4),[2,3]);assert.deepEqual(tap([2,0],2,4),[0]);assert.deepEqual(tap([2,0,3,1],1,4),[2,0,3].slice(0,3))});
+test('undo also clears the automatic last place',()=>{assert.deepEqual(undoTap([2,0,3,1],4),[2,0]);assert.deepEqual(undoTap([2],4),[]);assert.deepEqual(undoTap([],4),[])});
+test('an unfinished hand has no scores',()=>assert.equal(placeScores([1],3),null));
+test('fixing a hand restores its order',()=>assert.deepEqual(orderOf([2,4,1,3]),[2,0,3,1]));
+test('placings work both ways and ties share a place',()=>{assert.deepEqual(placings([5,3,3]).map(x=>[x.p,x.place]),[[1,1],[2,1],[0,3]]);assert.deepEqual(placings([5,3,9],true).map(x=>x.p),[2,0,1])});
+test('points are checked',()=>{const n=['A','B'];assert.deepEqual(checkPoints(['5','0'],n),{scores:[5,0]});assert.match(checkPoints(['5'],n).error,/B/);assert.match(checkPoints(['x','1'],n).error,/Check A/)});
+test('totals add up',()=>assert.deepEqual(totals([[1,2],[2,1]],2),[3,3]));

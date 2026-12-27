@@ -172,3 +172,15 @@ button.link{border:0;background:none;text-decoration:underline;font:inherit;padd
  .darts .keys button,.darts .nums button{min-height:44px}
  .darts .mults button,.darts .row3 button{min-height:44px}
 }
+
+/* card games */
+.cards .bar{padding-block:4px}
+.cards #game .round{padding:10px 16px}
+.cards .rows{gap:6px;margin-top:8px}
+.cards .fr{width:100%;min-height:50px;padding:3px 12px 3px 8px;text-align:left;font:16px/1.25 Barlow,system-ui,sans-serif}
+.cards .fr small{color:var(--mute);font-size:16px}
+.cards .fn span{font-size:18px}
+.cards .fr input{min-height:44px}
+.cards .pos{flex:none;width:52px;height:36px;border:1px dashed var(--mute);border-radius:9px;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif}
+.cards .pr.in .pos{border:0;background:var(--green);color:#fff}
+.cards .acts{margin-top:8px}.cards .acts button{padding:0 8px;font-size:21px}

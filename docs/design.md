@@ -13,3 +13,5 @@
 **Adding a game:** create `<game>.html` and `js/<game>.js`, add a card to `index.html`, a resume check to `js/home.js`, and both files to the list in `sw.js`.
 
 **Five Crowns rules used:** 11 rounds, 3 to 13 cards; wild card matches the number of cards; lowest total wins; ties share a place; at least one player scores 0 each round.
+
+**Card Games:** a general scorer for 2 to 8 players, with rummy as the first saved game. By place: first out scores 1, second 2 and so on, lowest total wins, and the last player left is placed automatically. By points: typed in each hand, lowest or highest wins. No fixed number of hands; **Finish game** shows the placings.
