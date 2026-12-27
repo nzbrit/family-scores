@@ -7,7 +7,8 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!='GET')return;
  e.respondWith((async()=>{
   const c=await caches.open(CACHE);
-  const net=fetch(e.request).then(r=>{if(r.ok||r.type=='opaque')c.put(e.request,r.clone());return r});
+  const own=new URL(e.request.url).origin==location.origin;
+  const net=fetch(e.request,own?{cache:'no-cache'}:{}).then(r=>{if(r.ok||r.type=='opaque')c.put(e.request,r.clone());return r});
   net.catch(()=>{});
   const hit=await c.match(e.request,{ignoreSearch:e.request.mode=='navigate'});
   if(!hit)return net;

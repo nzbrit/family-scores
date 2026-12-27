@@ -79,9 +79,9 @@ const renderGame=()=>{
  if(S.dout&&r<=170){const c=checkout(r,S.mode=='darts'?left:3);hint=c?`<div class="hint">Checkout: ${c.join(' · ')}</div>`:`<div class="hint no">No checkout</div>`}
  else if(!S.dout&&r<=60)hint='<div class="hint">Any finish</div>';
  const body=S.mode=='darts'
-  ?`<div class="slots">${[0,1,2].map(i=>{const d=S.darts[i];return `<span class="${d?'f':''}">${d?esc(d.l):''}</span>`}).join('')}</div>`
+  ?`<div class="slots">${[0,1,2].map(i=>{const d=S.darts[i];return `<span class="${d?'f':i==S.darts.length?'n':''}">${d?esc(d.l):i==S.darts.length?`Dart ${i+1}`:''}</span>`}).join('')}</div>`
   :`<div class="entry"><span>${S.entry||'&nbsp;'}</span><small>score this turn</small></div>`;
- $('turn').innerHTML=`<div class="who" style="color:${COLORS[p]}">${esc(S.players[p])} to throw</div><div class="big num">${r}</div>${hint}${body}`;
+ $('turn').innerHTML=`<div class="who"><i style="background:${COLORS[p]}"></i><span>${esc(S.players[p])} to throw</span>${S.mode=='darts'?`<b>This turn: ${dartSum()}</b>`:''}</div><div class="big num">${r}<small>left</small></div>${hint}${body}`;
  document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v==S.mode);b.setAttribute('aria-selected',b.dataset.v==S.mode);b.disabled=S.darts.length>0&&b.dataset.v!=S.mode});
  const undo=`<button class="undo" data-act="undo" ${S.turns.length||S.darts.length||S.entry?'':'disabled'}>Undo</button>`;
  if(S.mode=='total'){

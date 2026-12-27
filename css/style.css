@@ -49,8 +49,14 @@ header{background:var(--board);color:var(--sisal)}
 #turn .big{font-size:clamp(64px,16vw,104px);font-weight:700;line-height:.95}
 #turn .hint{font:600 19px "Barlow Condensed",sans-serif;color:#7fd39f;text-align:right}
 #turn .hint.no{color:#cfc4ab}
+#turn .who{display:flex;align-items:center;gap:10px}
+#turn .who i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--sisal)}
+#turn .who span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#turn .who b{flex:none}
+#turn .big small{font-size:20px;font-weight:600;color:#cfc4ab;margin-left:6px}
 .slots{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}
 .slots span{flex:1;text-align:center;border:1px dashed #5b544a;border-radius:10px;padding:6px 4px;font:700 22px "Barlow Condensed",sans-serif;min-height:44px}
+.slots span.n{border:2px solid #cfc4ab;color:#cfc4ab;font-size:18px;display:grid;place-items:center}
 .slots span.f{border-style:solid;border-color:var(--sisal);background:#2a2520}
 .entry{grid-column:1/-1;font:700 34px "Barlow Condensed",sans-serif;border:1px solid #5b544a;border-radius:10px;padding:2px 12px;margin-top:6px;min-height:52px;display:flex;justify-content:space-between;align-items:center}
 .entry small{font-size:16px;color:#cfc4ab;font-weight:600}
@@ -153,7 +159,7 @@ button.link{border:0;background:none;text-decoration:underline;font:inherit;padd
  .darts .pc .st{font:600 13px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .darts .pc .legs{top:3px}.darts .pc .place{bottom:18px}
  .darts #turn{padding:6px 14px 8px;grid-template-columns:auto minmax(0,1fr);grid-template-rows:24px 22px 44px;gap:0 16px;align-items:center}
- .darts #turn .who{font-size:21px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .darts #turn .who{font-size:21px;line-height:24px}
  .darts #turn .big{grid-area:2/1/4/2;font-size:66px;min-width:96px}
  .darts #turn .hint{grid-area:2/2;font-size:18px;line-height:22px;white-space:nowrap}
  .darts .slots,.darts .entry{grid-area:3/2;margin:0}
