@@ -139,3 +139,30 @@ button.link{border:0;background:none;text-decoration:underline;font:inherit;padd
 .final{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
 .final li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid;border-radius:12px;padding:10px 14px;font-size:20px}
 .final span{flex:1}
+
+/* darts on a phone: the whole game fills one screen, and the keys take up any spare height */
+@media(max-width:640px) and (orientation:portrait){
+ body.darts:has(#game:not([hidden])){min-height:100dvh;display:flex;flex-direction:column}
+ .darts:has(#game:not([hidden])) .bar{padding-block:2px}
+ .darts #game:not([hidden]){flex:1;width:100%;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+ .darts .game{flex:1;margin:0;gap:6px;grid-template-rows:auto 1fr}
+ .darts .game>div:last-child{display:flex;flex-direction:column;gap:6px}
+ .darts .pc{padding:3px 8px}
+ .darts .pc .nm{font-size:15px;line-height:1.2}
+ .darts .pc .num{font-size:28px}
+ .darts .pc .st{font:600 13px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .darts .pc .legs{top:3px}.darts .pc .place{bottom:18px}
+ .darts #turn{padding:6px 14px 8px;grid-template-columns:auto minmax(0,1fr);grid-template-rows:24px 22px 44px;gap:0 16px;align-items:center}
+ .darts #turn .who{font-size:21px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .darts #turn .big{grid-area:2/1/4/2;font-size:66px;min-width:96px}
+ .darts #turn .hint{grid-area:2/2;font-size:18px;line-height:22px;white-space:nowrap}
+ .darts .slots,.darts .entry{grid-area:3/2;margin:0}
+ .darts .entry{min-height:44px;font-size:28px;line-height:1}
+ .darts .slots span{padding:4px 2px}
+ .darts .tabs{padding:2px}.darts .tabs button{min-height:40px}
+ .darts .pad{flex:1;margin:0;gap:6px;grid-template-rows:auto 1fr auto}
+ .darts .quick button{min-height:40px}
+ .darts .keys,.darts .nums{gap:6px;grid-auto-rows:minmax(44px,1fr)}
+ .darts .keys button,.darts .nums button{min-height:44px}
+ .darts .mults button,.darts .row3 button{min-height:44px}
+}
