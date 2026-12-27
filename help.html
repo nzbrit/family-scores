@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help – Family Scores</title>
+<meta name="description" content="How to set up games and keep score">
+<meta name="theme-color" content="#17140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Scores">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="helppage">
+<header><div class="bar"><a class="home" id="back" href="./">‹ Games</a><h1>Help</h1></div></header>
+<main class="wrap narrow">
+ <figure class="vid"><video id="vid" controls playsinline preload="metadata" poster="media/help-poster.jpg" width="1080" height="1350" aria-label="Quick guide to Family Scores, a captioned video with no sound"><source src="media/help.mp4" type="video/mp4"></video>
+ <figcaption class="note" id="vidnote">Quick guide, under a minute. Captions, no sound.</figcaption></figure>
+<details id="start"><summary>Starting a game</summary>
+<ol><li>Pick a game on the home screen.</li><li>Add each player's name once. Names are saved, so next time you just tap them.</li><li>Tap names in playing order. The number shows each person's turn. Tap again to take someone out.</li><li>Check the settings, then tap <b>Start game</b>.</li></ol>
+<p>To clear out old names, tap <b>Remove names</b>, tap the ones to remove, then tap <b>Done</b>.</p>
+</details>
+<details id="manage"><summary>Pausing, resuming and starting again</summary>
+<ul><li>Every tap is saved. You can lock the phone, close the app or tap <b>‹ Games</b> and carry on later.</li><li>An unfinished game shows <b>Resume</b> on the home screen. You can have one of each going.</li><li><b>New game</b> clears the current scores. It asks first.</li><li><b>Play again</b> at the end keeps the same players.</li></ul>
+</details>
+<details id="darts"><summary>Darts</summary>
+<p>For 1 to 6 players. Count down from 301, 501, 701 or your own number to exactly zero.</p>
+<ul><li><b>Double out:</b> the last dart must be a double or the bull. <b>Any finish</b> drops that rule.</li><li><b>Play on for places:</b> everyone keeps throwing until all are ranked. <b>First out wins</b> stops at the first finish.</li></ul>
+<h3>Scoring a turn</h3>
+<ul><li><b>Total for turn:</b> type the total of the three darts and tap <b>Enter</b>, or tap a common score.</li><li><b>Each dart:</b> tap Double or Treble first if needed, then the number. Tap <b>Miss</b> for a dart that scores nothing.</li><li>A bust is spotted for you and the score goes back.</li><li>With double out, a checkout hint appears when you can finish.</li><li><b>Undo</b> takes back the last dart or turn, as many times as you like.</li></ul>
+</details>
+<details id="five-crowns"><summary>Five Crowns</summary>
+<p>For 2 to 7 players. There are 11 rounds, from 3 cards up to 13. The lowest total wins.</p>
+<ul><li>The top panel shows how many cards to deal, what's wild and whose deal it is.</li><li>After each round, tap <b>Out</b> for whoever went out. That gives them 0.</li><li>Type everyone else's points, then tap <b>Save round</b>. Someone must have 0.</li><li>To correct an earlier round, tap <b>Fix</b> beside it in the table.</li></ul>
+<h3>Card points</h3>
+<table><tbody><tr><td>3 to 10</td><td>Face value</td></tr><tr><td>Jack, Queen, King</td><td>11, 12, 13</td></tr><tr><td>Wild card</td><td>20</td></tr><tr><td>Joker</td><td>50</td></tr></tbody></table>
+</details>
+<details id="cards"><summary>Card Games and rummy</summary>
+<p>For 2 to 8 players. Rummy is ready to go. For another game, type its name when you set up and it's remembered.</p>
+<ul><li><b>By place:</b> first out scores 1, second 2 and so on. The lowest total wins.</li><li><b>By points:</b> type each person's points. Choose whether the lowest or highest total wins.</li></ul>
+<h3>Scoring by place</h3>
+<ol><li>Tap players in the order they go out. Last place fills itself in.</li><li>Wrong order? Tap <b>Undo</b>, or tap a placed name to remove it.</li><li>Tap <b>Save hand</b>.</li></ol>
+<h3>Finishing</h3>
+<p>Play as many hands as you like, then tap <b>Finish game</b> to see the winner. <b>Keep playing</b> takes you back. To correct an earlier hand, tap <b>Fix</b> beside it.</p>
+</details>
+<details id="install"><summary>Home screen and offline use</summary>
+<ul><li><b>iPhone:</b> open the link in Safari, tap Share, then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open the link in Chrome, tap the menu, then <b>Add to Home screen</b>.</li><li>Open the app once while online. After that the games and this help work without a connection. The video needs one.</li><li>To get the latest version, close the app fully and open it again while online.</li></ul>
+</details>
+<details id="privacy"><summary>Where names and scores are kept</summary>
+<p>Only on the device you're scoring on. Names and scores are never sent anywhere, so other phones won't show your scores. Clearing your browser's website data removes them. Past games aren't kept.</p>
+</details>
+</main>
+<script type="module" src="js/help.js"></script>
+</body>
+</html>

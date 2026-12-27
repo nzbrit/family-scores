@@ -184,3 +184,19 @@ button.link{border:0;background:none;text-decoration:underline;font:inherit;padd
 .cards .pos{flex:none;width:52px;height:36px;border:1px dashed var(--mute);border-radius:9px;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif}
 .cards .pr.in .pos{border:0;background:var(--green);color:#fff}
 .cards .acts{margin-top:8px}.cards .acts button{padding:0 8px;font-size:21px}
+
+/* help */
+.bar a.help{flex:none;width:44px;height:44px;border:1px solid #4a443b;border-radius:50%;display:grid;place-items:center;color:var(--sisal);text-decoration:none;font:700 24px "Barlow Condensed",sans-serif}
+.vid{margin:0 0 16px}
+.vid video{display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:16px;background:var(--board)}
+.vid figcaption{text-align:center}
+.helppage details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:0 16px;scroll-margin-top:8px}
+.helppage summary{font:700 22px "Barlow Condensed",sans-serif;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.helppage summary::-webkit-details-marker{display:none}
+.helppage summary::after{content:"+";font-size:28px;color:var(--mute)}
+.helppage details[open] summary::after{content:"–"}
+.helppage summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.helppage h3{font:700 19px "Barlow Condensed",sans-serif;margin:14px 0 4px}
+.helppage p{margin:0 0 12px}.helppage ol,.helppage ul{margin:0 0 14px;padding-left:22px}.helppage li{margin-bottom:6px}
+.helppage table{border-collapse:collapse;margin-bottom:16px;width:100%}.helppage td{padding:6px 0;border-bottom:1px solid var(--line)}.helppage td+td{text-align:right;font-weight:600}
+@media(max-width:400px){.bar{gap:8px;padding-inline:12px}.bar h1{font-size:22px;white-space:nowrap}.bar button{padding:0 10px;font-size:17px}}

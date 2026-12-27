@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Source of media/help.mp4. It drives the real app in frames, so it follows the current design.
+ To re-make: serve this folder on localhost, open this page at 1080x1350, call await ready() once, then
+ render(seconds) for each frame in order (30 a second, DURATION long), saving each as 00000.jpg, 00001.jpg...
+ Then: swift tools/encode.swift <frames folder> media/help.mp4
+ It only runs on localhost, because it writes made-up games into the browser's storage. -->
+<html lang="en"><head><meta charset="utf-8"><title>Help video source</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#17140f;color:#eadfc4;position:relative;font-family:Barlow,sans-serif}
+#cap{position:absolute;left:70px;right:70px;top:52px;height:220px;display:flex;flex-direction:column;justify-content:center}
+#cap h1{font:700 82px/1.02 "Barlow Condensed";margin:0 0 12px}#cap p{font-size:40px;line-height:1.25;margin:0;color:#cfc4ab}
+#win{position:absolute;left:70px;top:300px;width:940px;height:1130px;border-radius:44px 44px 0 0;overflow:hidden;background:#f3eee3;box-shadow:0 0 0 4px #5b544a}
+iframe{position:absolute;left:0;top:0;width:430px;border:0;transform-origin:0 0;visibility:hidden}
+#dot{position:absolute;width:92px;height:92px;margin:-46px;border-radius:50%;background:#c8102e99;border:5px solid #fff;box-shadow:0 4px 20px #0006}
+#rip{position:absolute;width:92px;height:92px;margin:-46px;border-radius:50%;border:8px solid #c8102e}
+#card{position:absolute;inset:0;background:#17140f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px}
+#card svg{width:380px;height:380px;margin-bottom:20px}#card h1{font:700 150px/1 "Barlow Condensed";margin:0 0 24px}#card p{font-size:50px;line-height:1.35;margin:0;color:#cfc4ab;white-space:pre-line}
+#bar{position:absolute;left:0;bottom:0;height:10px;background:#c8102e;z-index:5}
+</style></head><body>
+<div id="cap"><h1></h1><p></p></div><div id="win"></div><div id="rip"></div><div id="dot"></div>
+<div id="card"><svg viewBox="70 110 372 310"><path d="M106 350 L86 176 L176 248 L256 128 L336 248 L426 176 L406 350 Z" fill="#eadfc4"/><rect x="106" y="370" width="300" height="34" rx="8" fill="#c8102e"/><circle cx="256" cy="298" r="26" fill="#0d7a3e"/></svg><h1></h1><p></p></div><div id="bar"></div>
+<script>
+if(!['localhost','127.0.0.1'].includes(location.hostname))throw document.body.textContent='This page only runs on localhost.';
+const $=s=>document.querySelector(s),K=940/430,DURATION=43,N=['Mum','Dad','Ella','Sam'];
+const PAGES={
+ home:['index.html',900,{'family-darts-v1':{phase:'play',players:['Dad','Ella','Sam']}}],
+ cards:['cards.html',1100,{'family-cards-v1':null}],
+ five:['five-crowns.html',1100,{'family-five-crowns-v1':{phase:'play',names:N,players:N,first:0,rounds:[[0,14,6,9],[11,0,8,21],[5,17,0,12]],draft:[],edit:null}}],
+ darts:['darts.html',739,{'family-darts-v1':{phase:'play',names:N.slice(1),players:N.slice(1),start:301,dout:true,playOn:true,mode:'darts',wins:[0,0,0],cur:0,starter:0,darts:[],entry:'',mult:1,winner:null,turns:[[0,100],[1,60],[2,85],[0,80],[1,45],[2,60]].map(([p,pts])=>({p,pts,n:3,bust:false,list:null}))}}]};
+// t: start, f: app page, h/p: caption
+const SCENES=[
+ {t:0,card:1,h:'Family Scores',p:'A quick guide'},
+ {t:2.6,f:'home',h:'1. Pick a game',p:'Unfinished games wait here, ready to resume.'},
+ {t:6.2,f:'cards',h:'2. Tap who’s playing',p:'Go in playing order. Names are saved for next time.'},
+ {t:10.6,f:'cards',h:'3. Choose the game and start',p:'Rummy is ready. Type a name to add another.'},
+ {t:14,f:'cards',h:'4. Tap players as they go out',p:'First scores 1, second 2. Last place fills itself in.'},
+ {t:19.6,f:'cards',h:'Made a mistake?',p:'Tap Fix to correct an earlier hand.'},
+ {t:24.2,f:'cards',h:'5. Finish when you’re ready',p:'The lowest total wins.'},
+ {t:28.4,f:'five',h:'Five Crowns',p:'Tap Out for whoever went out, then type the rest.'},
+ {t:33.6,f:'darts',h:'Darts',p:'Tap each dart, or enter one total for the turn.'},
+ {t:37,f:'darts',h:'Close to finishing?',p:'A checkout hint shows what to aim for.'},
+ {t:39.6,card:1,h:'Need help?',p:'Tap ? at the top of any screen.\nAdd the app to your Home Screen\nand it works offline too.'}];
+const T=(t,f,sel,type)=>({t,f,sel,type}),A=(x,v)=>`[data-act=${x}]`+(v==null?'':`[data-v="${v}"]`),P=n=>`[data-pk=tog][data-n="${n}"]`;
+const TAPS=[T(5.4,'home','a[href="cards.html"]'),...N.map((n,i)=>T(7.5+i*.7,'cards',P(n))),T(13.2,'cards',A('go')),
+ T(15.2,'cards',A('tap',2)),T(16,'cards',A('tap',0)),T(16.8,'cards',A('tap',3)),T(18.6,'cards',A('save')),
+ T(21.2,'cards',A('fix',0)),T(23.2,'cards',A('save')),T(25.4,'cards',A('finish')),
+ T(29.7,'five',A('out',0)),T(30.4,'five','#s1','12'),T(31.1,'five','#s2','7'),T(31.8,'five','#s3','20'),T(32.8,'five',A('save')),
+ T(35,'darts',A('mult',3)),T(35.9,'darts','[data-act=dart][data-v="20"]')];
+// camera: [time, top of view in app pixels], per page
+const CAM={home:[[0,0]],cards:[[0,0],[10.8,320],[13.3,0],[19.8,130],[21.4,0]],five:[[0,100],[32.9,100]],darts:[[0,80],[34,112],[37,80]]};
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const cam=(f,t)=>{let y=CAM[f][0][1];for(const[s,v]of CAM[f].slice(1))y+=(v-y)*ease((t-s)/.6);return y};
+const fr={};let done=0,last=null;
+async function ready(){
+ for(const[k,[src,h,seed]]of Object.entries(PAGES)){
+  localStorage.setItem('family-scores-players',JSON.stringify(N));
+  for(const[a,v]of Object.entries(seed))v?localStorage.setItem(a,JSON.stringify(v)):localStorage.removeItem(a);
+  const i=fr[k]=document.createElement('iframe');i.style.height=h+'px';i.src='../'+src;$('#win').append(i);
+  await new Promise(r=>i.onload=r);const d=i.contentDocument;await d.fonts.ready;
+  const st=d.createElement('style');st.textContent='#toast{display:none!important}*{transition:none!important;caret-color:transparent!important}:focus-visible{outline:none!important}';d.head.append(st);
+  d.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
+ }
+ await document.fonts.ready;await Promise.all(['700 82px "Barlow Condensed"','400 40px Barlow'].map(f=>document.fonts.load(f)));
+}
+const pos=(k,t)=>{const e=fr[k.f].contentDocument.querySelector(k.sel);if(!e)throw Error('missing '+k.sel);const r=e.getBoundingClientRect();return[70+(r.left+r.width/2)*K,300+(r.top+r.height/2-cam(k.f,t))*K]};
+function render(t){
+ while(done<TAPS.length&&TAPS[done].t<=t){const k=TAPS[done],e=fr[k.f].contentDocument.querySelector(k.sel);last={f:k.f,t:k.t,xy:pos(k,k.t)};
+  if(k.type){e.value=k.type;e.dispatchEvent(new Event('input',{bubbles:true}))}else e.click();done++}
+ const i=SCENES.findLastIndex(s=>s.t<=t),s=SCENES[i],end=SCENES[i+1]?.t??DURATION,a=i?ease((t-s.t)/.35):1;
+ $('#card').style.display=s.card?'flex':'none';$('#card').style.opacity=a;
+ if(s.card){$('#card h1').textContent=s.h;$('#card p').textContent=s.p;$('#card').style.transform=`scale(${1+.03*(t-s.t)/(end-s.t)})`}
+ else{$('#cap h1').textContent=s.h;$('#cap p').textContent=s.p;$('#cap').style.opacity=a;$('#cap').style.transform=`translateY(${(1-a)*24}px)`}
+ const cur=s.card?null:s.f;
+ for(const[k,f]of Object.entries(fr)){f.style.visibility=k==cur?'visible':'hidden';f.style.transform=`scale(${K}) translateY(${-cam(k,t)}px)`}
+ const first=SCENES.find(x=>x.f==cur);$('#win').style.opacity=cur?ease((t-first.t)/.35):0;
+ const n=TAPS[done],go=n&&n.f==cur&&t>n.t-.55?ease((t-n.t+.55)/.5):0;let xy=null,o=0;
+ if(go){const to=pos(n,t),from=(last&&last.f==cur)&&n.t-last.t<2.2?last.xy:[to[0]+140,to[1]+220];xy=[from[0]+(to[0]-from[0])*go,from[1]+(to[1]-from[1])*go];o=(last&&last.f==cur)&&n.t-last.t<1.1?1:go}
+ else if((last&&last.f==cur)&&t-last.t<.6){xy=last.xy;o=n?.f==cur&&n.t-last.t<1.1?1:1-ease((t-last.t-.25)/.35)}
+ $('#dot').style.display=xy?'block':'none';
+ if(xy){$('#dot').style.left=xy[0]+'px';$('#dot').style.top=xy[1]+'px';$('#dot').style.opacity=o;$('#dot').style.transform=`scale(${last&&t-last.t<.15?.8:1})`}
+ const q=(last&&last.f==cur)?(t-last.t)/.45:1;$('#rip').style.display=q<1&&cur?'block':'none';
+ if(q<1&&cur){$('#rip').style.left=last.xy[0]+'px';$('#rip').style.top=last.xy[1]+'px';$('#rip').style.transform=`scale(${1+q*1.3})`;$('#rip').style.opacity=1-q}
+ $('#bar').style.width=t/DURATION*100+'%';
+}
+</script></body></html>
